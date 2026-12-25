@@ -37,7 +37,7 @@ echo "Hello, world!" | kfmtbox --filetype rs | kfmtbox --filetype rs
 Keep the `│` character out of the text. Unpacking a line stops at the first one, and the rest of that line is
 lost ([issue 7](https://git.kof22.com/KofTwentyTwo/kfmtbox/issues/7)).
 
-In Vim, select whole lines with `V`, then type `:` and `!kfmtbox --filename=%:S`. Vim replaces the lines with
+In Vim, open a file that has a name, select whole lines with `V`, then type `:` and `!kfmtbox --filename=%:S`. Vim replaces the lines with
 the box. The `:S` quotes the file name for the shell.
 
 ## Settings
@@ -51,8 +51,8 @@ the box. The `:S` quotes the file name for the shell.
 | `-h`, `--help` | Prints the options | |
 | `-V`, `--version` | Prints the version | |
 
-Lines wrap at 20 characters, and short lines are joined up to 25. A letter or symbol outside plain English, such as
-`é`, counts as two or more. A longer word stays whole and widens the box.
+Lines wrap at 20 bytes, and short lines are joined up to 25. A plain English letter is one byte; others, such as
+`é`, are two or more. A longer word stays whole and widens the box.
 
 These file types are built in. Anything else gets `#`, unless `comments.yaml` names it.
 
@@ -66,7 +66,7 @@ These file types are built in. Anything else gets `#`, unless `comments.yaml` na
 
 To add or change one, create `comments.yaml` in your settings folder: `~/.config/kfmtbox/` on Linux,
 `~/Library/Application Support/kfmtbox/` on a Mac or `%APPDATA%\kfmtbox\` on Windows. If Linux has
-`XDG_CONFIG_HOME` set, the folder is `kfmtbox` inside that. Each name is a file type in lower case, without the
+`XDG_CONFIG_HOME` set to a full path, the folder is `kfmtbox` inside that. Each name is a file type in lower case, without the
 dot:
 
 ```yaml
@@ -75,7 +75,8 @@ comment_styles:
   ini: "#"
 ```
 
-A file that can't be read, or isn't valid YAML, is ignored without a message, and the built-in markers are used.
+A file that can't be read, isn't valid YAML or has no `comment_styles` is ignored without a message, and the
+built-in markers are used.
 
 ## Develop
 

@@ -25,7 +25,7 @@ cargo clippy --all-targets --all-features --locked -- -D warnings
 
 ## Traps
 
-- `text_wrapper.rs` wraps at a fixed 20 characters and joins up to 25. `--max-width` does not set the width.
+- `text_wrapper.rs` wraps at a fixed 20 bytes and joins up to 25. `--max-width` does not set the width.
 - `--verbose` prints to standard output, so its lines end up in the file when an editor replaces a selection.
 - `scripts/format.sh` holds paths from one Mac, and `scripts/release.sh` pushes to `main`. Use neither.
 - `CONTRIBUTING.md`, `STYLE_GUIDE.md`, `PACKAGING.md` and `SETUP_PACKAGING.md` are out of date.
@@ -34,4 +34,5 @@ cargo clippy --all-targets --all-features --locked -- -D warnings
 
 - Default branch: `develop`, because `main` still holds only the first commit.
 - `pipeline`: the GitHub workflows are built by hand, because there is no shared Rust pipeline to copy yet.
-- `cargo deny` is not run, because the repository has no `deny.toml` yet.
+- Rust setup: no `deny.toml` or `rust-toolchain.toml`, and its own `clippy.toml`. Adding the
+  standard ones changes what the linter reports, so that is a change of its own.

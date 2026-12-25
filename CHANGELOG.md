@@ -4,12 +4,15 @@
 
 ### Added
 
-- Text from standard input comes back as a boxed comment, wrapped into short lines of similar length.
-- `--filename` and `--filetype` choose the comment marker for 29 file types. Anything else gets `#`.
-- Text that is already in a box is unpacked and boxed again.
+- Text from standard input comes back as a boxed comment, wrapped between words into short lines.
+- `--filename` and `--filetype` choose the comment marker for 29 file types. Anything else gets `#`,
+  unless `comments.yaml` names it.
+- A box with a rounded border is unpacked and boxed again. A box drawn with rows of slashes by an earlier build is
+  treated as plain text, so remove its border first.
 - `comments.yaml` in your settings folder adds or changes comment markers.
 - `--verbose` prints each step to standard output, before the box.
 
 ### Fixed
 
-- Boxes have a rounded border instead of rows of slashes, and their edges line up when the text has accents.
+- Boxes have a rounded border instead of rows of slashes.
+- The right edge lines up when the text has letters such as `é`.

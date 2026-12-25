@@ -1,0 +1,17 @@
+name: build
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/lint.yaml@v1
+    with:
+      markdownlint: |
+        README.md
+        CHANGELOG.md
+        AGENTS.md
+        CLAUDE.md

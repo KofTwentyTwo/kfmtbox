@@ -33,6 +33,7 @@ cargo clippy --all-targets --all-features --locked -- -D warnings
 ## Differences
 
 - Default branch: `develop`, because `main` still holds only the first commit.
-- `pipeline`: the GitHub workflows are built by hand, because there is no shared Rust pipeline to copy yet.
+- `pipeline`: `.gitea/workflows` checks only these documents, because there is no shared Rust pipeline yet. Run the
+  commands above yourself. The files in `.github/workflows` are built by hand and don't run on Gitea.
 - Rust setup: no `deny.toml` or `rust-toolchain.toml`, and its own `clippy.toml`. Adding the
   standard ones changes what the linter reports, so that is a change of its own.

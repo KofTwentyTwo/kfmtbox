@@ -98,6 +98,7 @@ Open pull requests against `develop` on [Gitea](https://git.kof22.com/KofTwentyT
 | [`src`](src) | The tool and its unit tests. `main.rs` reads the input and `box_renderer.rs` draws the box |
 | [`scripts`](scripts) | Formatting and release scripts, not in use |
 | [`Formula`](Formula) | A Homebrew formula, not published |
+| [`.gitea`](.gitea) | The pipeline, which checks these documents |
 | [`.github`](.github) | GitHub workflows and issue templates |
 
 ## Release

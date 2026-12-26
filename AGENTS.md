@@ -4,7 +4,8 @@ Level: Everything
 
 A Rust command-line tool that puts a box around a comment, used from a terminal or an editor.
 
-Follow the KofTwentyTwo standards: `CORE.md`, `code/README.md` and `code/rust.md`. Run commands in bash.
+Use `KofTwentyTwo/standards` on `main` at `~/.local/share/standards`. For a fresh copy, run `git clone --depth 1 --branch main git@git.kof22.com:KofTwentyTwo/standards.git ../kof-standards` in bash.
+Read `CORE.md`, `practice/agents.md`, `code/README.md` and `practice/changes.md`. For the files you change, see `code/rust.md`, `code/shell.md`.
 
 ## Commands
 
